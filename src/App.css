@@ -1,0 +1,110 @@
+:root {
+  --gap: 12px;
+  --bg: #f0f2f5;
+  --card: white;
+  --text: #111;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Arial, sans-serif;
+}
+
+.gallery-wrapper {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card figcaption {
+  padding: 10px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content img {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 10px;
+}
+
+.modal-caption {
+  color: white;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Buttons */
+.modal-close,
+.modal-nav {
+  background: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: absolute;
+}
+
+.modal-close {
+  top: 20px;
+  right: 20px;
+}
+
+.modal-prev {
+  left: 20px;
+  font-size: 2rem;
+}
+
+.modal-next {
+  right: 20px;
+  font-size: 2rem;
+}
